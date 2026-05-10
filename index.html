@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>3D Ultra-Premium Identity</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;600;800&display=swap');
+      
+            
+        body { 
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            perspective: 2500px;
+            overflow: hidden;
+            background: #020617;
+        }
+
+        /* Background Animated Mesh Gradient */
+        .bg-animate {
+            position: fixed;
+            inset: 0;
+            z-index: -1;
+            background: radial-gradient(circle at 50% 50%, #0f172a 0%, #020617 100%);
+        }
+
+        .bg-blob {
+            position: absolute;
+            width: 600px;
+            height: 600px;
+            background: linear-gradient(135deg, #1e1b4b 0%, #312e81 100%);
+            filter: blur(100px);
+            border-radius: 50%;
+            opacity: 0.4;
+            animation: move 20s infinite alternate;
+        }
+
+        @keyframes move {
+            from { transform: translate(-10%, -10%); }
+            to { transform: translate(20%, 20%); }
+        }
+
+        /* 3D Container */
+        .card-wrapper {
+            transform-style: preserve-3d;
+            transition: transform 0.1s ease-out;
+        }
+
+        /* Luxury Glass Card */
+        .glass-card {
+            background: rgba(255, 255, 255, 0.02);
+            backdrop-filter: blur(40px) saturate(180%);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 3rem;
+            box-shadow: 
+                0 50px 100px -20px rgba(0, 0, 0, 0.7),
+                inset 0 0 30px rgba(255, 255, 255, 0.03);
+            transform-style: preserve-3d;
+        }
+
+        /* Dynamic Lighting Rim */
+        .glass-card::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            border-radius: 3rem;
+            padding: 1.5px;
+            background: linear-gradient(135deg, rgba(255,255,255,0.3), transparent 40%, rgba(255,255,255,0.1));
+            -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+            mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+            -webkit-mask-composite: xor;
+            mask-composite: exclude;
+            pointer-events: none;
+        }
+
+        /* Parallax Depth Elements */
+        .depth-high { transform: translateZ(100px); }
+        .depth-mid { transform: translateZ(60px); }
+        .depth-low { transform: translateZ(30px); }
+
+        .theme-node-1 { background: radial-gradient(circle at 20% 20%, #1e1b4b, transparent), radial-gradient(circle at 80% 80%, #4338ca, transparent), #020617; }
+        .theme-node-2 { background: radial-gradient(circle at 20% 20%, #4c0519, transparent), radial-gradient(circle at 80% 80%, #9f1239, transparent), #020617; }
+    </style>
+</head>
+<body class="min-h-screen flex items-center justify-center p-4">
+
+    <!-- Background Decoration -->
+    <div id="mainBg" class="bg-animate">
+        <div class="bg-blob" style="top: -10%; left: -10%;"></div>
+        <div class="bg-blob" style="bottom: -10%; right: -10%; background: linear-gradient(135deg, #4c0519 0%, #881337 100%);"></div>
+    </div>
+
+    <div class="max-w-7xl w-full grid grid-cols-1 lg:grid-cols-2 gap-20 items-center">
+        
+        <!-- EDITOR PANEL -->
+        <div class="p-10 lg:p-14 bg-white/5 backdrop-blur-2xl rounded-[3.5rem] border border-white/10">
+            <header class="mb-12">
+                <span class="text-[10px] font-bold tracking-[0.4em] text-indigo-400 uppercase">System Configuration</span>
+                <h1 class="text-4xl font-extrabold text-white mt-3 tracking-tight">Identity Hub</h1>
+            </header>
+
+            <div class="space-y-8">
+                <div>
+                    <label class="text-xs font-bold text-slate-500 uppercase tracking-widest block mb-4">Pilih Aura Background</label>
+                    <div class="flex gap-5">
+                        <button onclick="setAura('indigo')" class="w-12 h-12 rounded-2xl bg-indigo-600 ring-offset-4 ring-offset-slate-950 focus:ring-2 ring-white transition-all shadow-lg shadow-indigo-500/20"></button>
+                        <button onclick="setAura('rose')" class="w-12 h-12 rounded-2xl bg-rose-600 ring-offset-4 ring-offset-slate-950 focus:ring-2 ring-white transition-all shadow-lg shadow-rose-500/20"></button>
+                    </div>
+                </div>
+
+                <div class="space-y-5">
+                    <div class="relative group">
+                        <input type="text" id="inNama" placeholder="Nama Lengkap" class="w-full bg-white/5 border border-white/10 rounded-2xl px-7 py-5 outline-none focus:border-indigo-500/50 focus:bg-white/10 transition-all text-white font-medium">
+                        <i class="fas fa-user absolute right-6 top-6 text-slate-600 group-focus-within:text-indigo-400"></i>
+                    </div>
+                    <div class="relative group">
+                        <input type="email" id="inEmail" placeholder="Email Instansi" class="w-full bg-white/5 border border-white/10 rounded-2xl px-7 py-5 outline-none focus:border-indigo-500/50 focus:bg-white/10 transition-all text-white font-medium">
+                        <i class="fas fa-envelope absolute right-6 top-6 text-slate-600 group-focus-within:text-indigo-400"></i>
+                    </div>
+                    <select id="inJabatan" class="w-full bg-slate-900 border border-white/10 rounded-2xl px-7 py-5 outline-none focus:border-indigo-500/50 text-white font-medium cursor-pointer appearance-none">
+                        <option value="Fullstack Developer">Fullstack Developer</option>
+                        <option value="Network Engineer">Network Engineer</option>
+                        <option value="UI/UX Designer">UI/UX Designer</option>
+                    </select>
+                </div>
+            </div>
+        </div>
+
+        <!-- 3D DISPLAY (Sesuai image_c37ec1.png dengan skala lebih besar) -->
+        <div class="flex justify-center items-center py-10">
+            <div id="scene" class="card-wrapper w-full max-w-xl aspect-[1.58/1]">
+                <div id="card" class="glass-card w-full h-full p-12 lg:p-16 flex flex-col justify-between relative overflow-hidden">
+                    
+                    <!-- Top Section -->
+                    <div class="depth-high flex justify-between items-start">
+                        <div class="w-20 h-20 bg-white/5 rounded-[1.5rem] flex items-center justify-center border border-white/10 shadow-2xl backdrop-blur-md">
+                            <i class="fas fa-microchip text-4xl text-white/90"></i>
+                        </div>
+                        <div class="text-right">
+                            <div class="h-[3px] w-12 bg-indigo-500 ml-auto mb-3 rounded-full shadow-lg shadow-indigo-500/50"></div>
+                            <span class="text-[11px] font-black tracking-[0.4em] text-white/30 uppercase">Secure Member</span>
+                        </div>
+                    </div>
+
+                    <!-- Middle Section -->
+                    <div class="depth-mid">
+                        <h2 id="outNama" class="text-5xl font-extrabold tracking-tighter text-white mb-2">Sheillo Agra</h2>
+                        <p id="outEmail" class="text-white/40 text-lg font-medium tracking-wide">sheilloagra@it.umy.ac.id</p>
+                        <div class="h-[1px] w-full bg-gradient-to-r from-white/20 via-white/5 to-transparent mt-8"></div>
+                    </div>
+
+                    <!-- Bottom Section -->
+                    <div class="depth-high flex justify-between items-end">
+                        <div>
+                            <p class="text-[10px] font-bold text-white/30 uppercase tracking-[0.3em] mb-2">Official Designation</p>
+                            <p id="outJabatan" class="text-xl font-extrabold text-white tracking-wide">Fullstack Developer</p>
+                        </div>
+                        <div class="text-[10px] font-mono text-white/10 tracking-widest">
+                            NODE-REF: 2026.04
+                        </div>
+                    </div>
+
+                    <!-- Shine Effect -->
+                    <div class="absolute inset-0 bg-gradient-to-tr from-transparent via-white/5 to-transparent -translate-x-full group-hover:translate-x-full transition-transform duration-1000"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const card = document.getElementById('card');
+        const mainBg = document.getElementById('mainBg');
+        
+        // Input & Output
+        const inNama = document.getElementById('inNama');
+        const inEmail = document.getElementById('inEmail');
+        const inJabatan = document.getElementById('inJabatan');
+        
+        const outNama = document.getElementById('outNama');
+        const outEmail = document.getElementById('outEmail');
+        const outJabatan = document.getElementById('outJabatan');
+
+        // Live Preview
+        inNama.addEventListener('input', (e) => outNama.innerText = e.target.value || "Sheillo Agra");
+        inEmail.addEventListener('input', (e) => outEmail.innerText = e.target.value || "Sheillo Agra @it.umy.ac.id");
+        inJabatan.addEventListener('change', (e) => outJabatan.innerText = e.target.value);
+
+        // Aura Switcher
+        function setAura(type) {
+            if(type === 'indigo') {
+                mainBg.className = 'bg-animate theme-node-1';
+            } else {
+                mainBg.className = 'bg-animate theme-node-2';
+            }
+        }
+
+        // Advanced 3D Motion
+        document.addEventListener('mousemove', (e) => {
+            let xAxis = (window.innerWidth / 2 - e.pageX) / 20;
+            let yAxis = (window.innerHeight / 2 - e.pageY) / 20;
+            card.style.transform = `rotateY(${xAxis}deg) rotateX(${yAxis}deg)`;
+        });
+
+        document.addEventListener('mouseleave', () => {
+            card.style.transform = `rotateY(0deg) rotateX(0deg)`;
+        });
+    </script>
+</body>
+</html>
